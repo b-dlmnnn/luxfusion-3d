@@ -58,10 +58,8 @@ docker build -t luxfusion-3d . && docker run --rm luxfusion-3d
 ## Additional Visual Outputs
 
 ### LiDAR-to-Camera Perspective Projection (Depth-Encoded Jet Colormap)
-![LiDAR Camera Projection](assets/fusion_camera_projection.png)
 
 ### Bird's-Eye View (BEV) Spatial Occupancy & 3D Kalman Trajectory Tracking
-![BEV Radar Tracking](assets/bev_radar_tracking.png)
 
 ---
 

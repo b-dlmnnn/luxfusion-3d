@@ -1,7 +1,8 @@
 # LuxFusion-3D
 
-<img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT and Sensor Fusion" width="100%">
-
+<p align="center">
+  <img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT and Sensor Fusion" width="100%">
+</p>
 
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
@@ -66,7 +67,7 @@ docker build -t luxfusion-3d . && docker run --rm luxfusion-3d
 ---
 
 <p align="center">
-  <img src="assets/real_nuscenes_fusion.png" alt="Real nuScenes LiDAR-to-Camera Projection and Bird's-Eye View" width="100%">
+  <img src="assets/badges_v2.png" alt="LiDAR-to-Camera Perspective Projection and Bird's-Eye View" width="100%">
 </p>
 
 ## Mathematical & Physical Architecture

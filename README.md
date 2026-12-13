@@ -1,9 +1,9 @@
 # LuxFusion-3D
 
-[![C++17](https://shields.io)](https://isocpp.org)
-[![CUDA](https://shields.io)](https://nvidia.com)
-[![Dependencies](https://shields.io)]()
-[![License](https://shields.io)](LICENSE)
+![C++17](https://shields.io)
+![CUDA](https://shields.io)
+![Dependencies](https://shields.io)
+![License](https://shields.io)
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 

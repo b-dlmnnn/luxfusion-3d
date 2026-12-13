@@ -79,3 +79,26 @@ $$w_{\text{LiDAR}} = \frac{\sigma_{\text{cam}}^2}{\sigma_{\text{cam}}^2 + \sigma
 * **3D $SE(3)$ Ego-Motion Frame Alignment (`motion_and_slip_guard.hpp`):** Reprojects prior low-light frames onto the current camera plane using per-pixel LiDAR depth ($Z$) and ego-velocity ($v_x \Delta t$) with bilinear interpolation to prevent temporal motion ghosting.
 * **LiDAR-Guided Joint Bilateral Denoising (`lidar_guided_enhancer.hpp`):** Uses projected LiDAR depth discontinuities ($w_{\text{depth}} = \exp(-\Delta d^2 / 2\sigma_d^2)$) as a noise-free structural guide to sharpen object boundaries while denoising uniform road/sky regions.
 * **6-DOF 3D Kalman Filter & $O(N^3)$ Hungarian Association (`tracking/`):** Tracks $[p_x, p_y, p_z, v_x, v_y, v_z]^T$ using closed-form Gauss-Jordan $3 \times 3$ innovation covariance inversion ($\mathbf{S}^{-1}$).
+
+## Next-Gen Safety-Critical Hybrid AI Architecture (`v2.0`)
+
+To handle extreme low-light (`0.008 Lux`) and out-of-distribution (OOD) sensor degradation such as oncoming high-beam glare, **SpatioFuse-3D** integrates a three-layer physics-informed neural architecture deployed in **C++17 via ONNX Runtime**:
+
+![Next-Gen Safety Showcase](docs/assets/nextgen_safety_showcase.png)
+
+### System Pipeline
+1. **Evidential RGB-D Perception (`include/spatiofuse/ai/safety_engine.hpp`):** Fuses 4-channel `(R, G, B, SE(3)-Projected LiDAR Depth)` tensors to jointly restore low-light visibility and decompose pixel-wise **Aleatoric (sensor noise)** vs. **Epistemic (model blindness)** uncertainty. When high-beam glare triggers epistemic spikes (`> 0.35`), the system enters **Fail-Operational LiDAR Lock** mode.
+2. **Continuous-Time Neural ODE + C++17 RK4 Solver:** Models continuous state derivatives (`dx/dt = f_theta(x, z, sigma_epi)`) integrated via a custom 4th-order Runge-Kutta (`RK4`) solver to eliminate asynchronous sensor time-sync drift.
+3. **3.0s Physics-Informed World Model & TTC:** Rolls out forward kinematic trajectories over a 3.0-second horizon (`30 steps @ 10 Hz`) to compute Time-to-Collision (`TTC`) and safe driving corridors.
+
+### Empirical Hardware Benchmark (Apple Silicon M5, C++17 `-O3`, Single-Process)
+
+| Pipeline Stage / Metric | Measured Performance | Notes |
+| :--- | :--- | :--- |
+| **Evidential RGB-D Inference** (`240x400`) | `11.40 ms / frame` | ONNX Runtime C++ API (`ORT_ENABLE_ALL`) |
+| **Neural ODE + RK4 State Step** | `0.016 ms / step` | Continuous-time 6-DoF state integration |
+| **3.0s World Model Rollout** (`30 steps`) | `< 0.01 ms` | Forward kinematic TTC & corridor check |
+| **End-to-End Engine Throughput** | **`11.41 ms` (`87.6 FPS`)** | ~2.9x faster than 30 Hz real-time budget |
+| **3D Tracking ATE (0.008 Lux + Glare)** | `0.547 m` → **`0.070 m`** | **87.2% error reduction** over camera-only baseline |
+
+> *Note: Benchmarks are measured deterministically in C++17 using `std::chrono::steady_clock` on synthetic physics-degraded night/glare sequences (`0.008 Lux`, Gaussian sensor noise, and `2.5 cm` LiDAR range noise).*

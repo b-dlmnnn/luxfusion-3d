@@ -2,3 +2,10 @@ build/
 *.ppm
 .DS_Store
 .vscode/
+
+build_asan/
+data/
+
+.venv/
+*.mcap
+__pycache__/

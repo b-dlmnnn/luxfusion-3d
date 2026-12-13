@@ -78,11 +78,10 @@ graph LR
 git clone https://github.com
 cd luxfusion-3d
 
-# Build with CMake
-mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make -j\$(nproc)
+# Configure & build with CMake
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
 
-# Run benchmark & visualization
-./apps/luxfusion_demo --data ../assets/sample_nuscenes
+# Run real nuScenes low-light fusion & 3D MOT evaluation
+./build/real_nuscenes_eval
 ```

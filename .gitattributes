@@ -1,3 +1,4 @@
+*.py linguist-vendored
 ai_models/** linguist-vendored
 scripts/** linguist-vendored
 tools/** linguist-vendored

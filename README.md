@@ -1,6 +1,6 @@
 # LuxFusion-3D
 
-<img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT and Sensor Fusion" width="100%">
+
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 
@@ -66,7 +66,7 @@ docker build -t luxfusion-3d . && docker run --rm luxfusion-3d
 ## Mathematical & Physical Architecture
 
 ### 1. Radiometric Photon-Budget to Covariance Chain (`include/spatiofuse/fusion/photometric_adapter.hpp`)
-Couples optical sensor parameters from [OptoCalib-Lab](https://github.com) (pixel area $A_{\text{px}}$, lens $f$-number $N$, scene albedo $\rho$, exposure $t_{\text{exp}}$, quantum efficiency $\eta$) with Kalman measurement covariance ($\mathbf{R}$):
+Couples optical sensor parameters) (pixel area $A_{\text{px}}$, lens $f$-number $N$, scene albedo $\rho$, exposure $t_{\text{exp}}$, quantum efficiency $\eta$) with Kalman measurement covariance ($\mathbf{R}$):
 
 $$\Phi_{\text{px}} = E_{\text{lux}} \cdot \kappa_{\text{vis}} \cdot A_{\text{px}} \cdot \frac{\pi \rho}{4 N^2} \cdot t_{\text{exp}}, \quad \text{SNR}_{\text{cam}} = \frac{\eta \Phi_{\text{px}}}{\sqrt{\eta \Phi_{\text{px}} + I_{\text{dark}} t_{\text{exp}} + \sigma_{\text{read}}^2}}$$
 

@@ -1,6 +1,6 @@
 # LuxFusion-3D
 
-<img src="assets/badges_v2.png" height="22" alt="Build Badges">
+<img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT & Sensor Fusion" width="100%">
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 

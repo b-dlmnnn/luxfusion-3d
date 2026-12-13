@@ -11,7 +11,7 @@
 <p align="center">
   <img src="assets/luxfusion_demo.gif" alt="LuxFusion-3D Night Driving Demo" width="100%">
   <br>
-  <em>Left: Raw Low-Light Camera (0.008 lux) | Right: LuxFusion-3D Enhanced + 3D MOT Output</em>
+  <em>Panel A: Raw Low-Light Camera (0.008 lux) | Panel B: Naive High-ISO Gain | Panel C: LuxFusion-3D LiDAR-Guided Restoration</em>
 </p>
 
 ---
@@ -93,3 +93,13 @@ make -j\$(nproc)
 # Run benchmark & visualization
 ./apps/luxfusion_demo --data ../assets/sample_nuscenes
 ```
+
+---
+
+## 🖼️ High-Resolution 3D MOT & LiDAR Fusion Showcase
+
+<p align="center">
+  <img src="assets/luxfusion_showcase.png" alt="LuxFusion-3D LiDAR-Guided Restoration and 3D MOT" width="100%">
+  <br>
+  <em>High-Resolution Comparison & 3D Multi-Object Tracking (3D MOT) Bounding Boxes</em>
+</p>

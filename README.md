@@ -1,10 +1,10 @@
 # LuxFusion-3D
 
-<img src="assets/real_nuscenes_dense_night_showcase.png" height="22" alt="Build Badges">
+<img src="assets/badges_v2.png" height="22" alt="Build Badges">
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 
-![LuxFusion-3D Real nuScenes Low-Light Fusion & 3D MOT](assets/real_nuscenes_fusion.png)
+![LuxFusion-3D Real nuScenes Low-Light Fusion & 3D MOT](assets/real_nuscenes_dense_night_showcase.png)
 
 > **Evaluation Scope:** All benchmarks, visualizations, and consistency checks in this repository are evaluated on real nuScenes multi-sensor driving data (`1600×900` RGB camera, 32-beam 3D LiDAR point cloud, and factory extrinsic calibration) alongside deterministic Monte Carlo benchmarks.
 

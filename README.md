@@ -65,6 +65,10 @@ docker build -t luxfusion-3d . && docker run --rm luxfusion-3d
 
 ---
 
+<p align="center">
+  <img src="assets/real_nuscenes_fusion.png" alt="Real nuScenes LiDAR-to-Camera Projection and Bird's-Eye View" width="100%">
+</p>
+
 ## Mathematical & Physical Architecture
 
 ### 1. Radiometric Photon-Budget to Covariance Chain (`include/spatiofuse/fusion/photometric_adapter.hpp`)

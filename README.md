@@ -1,9 +1,5 @@
 # LuxFusion-3D
 
-![C++17](https://shields.io)
-![CUDA](https://shields.io)
-![Dependencies](https://shields.io)
-![License](https://shields.io)
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 
@@ -11,7 +7,6 @@
   <img src="assets/luxfusion_demo.gif" alt="LuxFusion-3D Night Driving Demo" width="100%">
   <br>
   <em>Panel A: Raw Low-Light Camera (0.008 lux) | Panel B: Naive High-ISO Gain | Panel C: LuxFusion-3D LiDAR-Guided Restoration</em>
-</p>
 
 ---
 
@@ -73,7 +68,6 @@ graph LR
   <img src="assets/luxfusion_showcase.png" alt="LuxFusion-3D LiDAR-Guided Restoration and 3D MOT" width="100%">
   <br>
   <em>High-Resolution Comparison & 3D Multi-Object Tracking (3D MOT) Bounding Boxes</em>
-</p>
 
 ---
 

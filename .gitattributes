@@ -1,0 +1,5 @@
+ai_models/** linguist-vendored
+scripts/** linguist-vendored
+tools/** linguist-vendored
+docs/** linguist-documentation
+assets/** linguist-generated

@@ -75,7 +75,7 @@ graph LR
 
 ```bash
 # Clone the repository
-git clone https://github.com
+git clone https://https://github.com
 cd luxfusion-3d
 
 # Configure & build with CMake

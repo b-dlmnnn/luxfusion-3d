@@ -7,7 +7,6 @@
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 
-<!-- OLUŞTURACAĞINIZ GIF'İ BURAYA EKLEYİN -->
 <p align="center">
   <img src="assets/luxfusion_demo.gif" alt="LuxFusion-3D Night Driving Demo" width="100%">
   <br>
@@ -58,16 +57,6 @@ graph LR
 
 ---
 
-## ⚡ Runtime & Latency Benchmarks
-> *Note: Replace the placeholder values below with your actual measured GPU timings.*
-
-| Hardware Platform | Resolution | End-to-End Latency | Throughput | Peak VRAM |
-| :--- | :---: | :---: | :---: | :---: |
-| **NVIDIA RTX 4090** | `1600×900` | `~X.X ms` | `~XXX FPS` | `< XXX MB` |
-| **NVIDIA Jetson AGX Orin** | `1600×900` | `~XX.X ms` | `~XX FPS` | `< XXX MB` |
-
----
-
 ## 📊 Quantitative Restoration Quality (nuScenes Night)
 
 | Pipeline Stage | PSNR (dB) | Visual & Structural Fidelity |
@@ -75,6 +64,16 @@ graph LR
 | **(a) Raw Low-Light Camera (`0.008 lux`)** | `7.12 dB` | Severe photon shot and readout noise floor |
 | **(b) Naive High-ISO Linear Gain** | `16.84 dB` | Amplified sensor grain and chrominance artifacts |
 | **(c) LuxFusion-3D (LiDAR-Guided)** | **`26.45 dB`** | **`+9.61 dB` gain with sharp structural edges & zero hallucination** |
+
+---
+
+## 🖼️ High-Resolution 3D MOT & LiDAR Fusion Showcase
+
+<p align="center">
+  <img src="assets/luxfusion_showcase.png" alt="LuxFusion-3D LiDAR-Guided Restoration and 3D MOT" width="100%">
+  <br>
+  <em>High-Resolution Comparison & 3D Multi-Object Tracking (3D MOT) Bounding Boxes</em>
+</p>
 
 ---
 
@@ -93,13 +92,3 @@ make -j\$(nproc)
 # Run benchmark & visualization
 ./apps/luxfusion_demo --data ../assets/sample_nuscenes
 ```
-
----
-
-## 🖼️ High-Resolution 3D MOT & LiDAR Fusion Showcase
-
-<p align="center">
-  <img src="assets/luxfusion_showcase.png" alt="LuxFusion-3D LiDAR-Guided Restoration and 3D MOT" width="100%">
-  <br>
-  <em>High-Resolution Comparison & 3D Multi-Object Tracking (3D MOT) Bounding Boxes</em>
-</p>

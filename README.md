@@ -1,6 +1,6 @@
 # LuxFusion-3D
 
-<img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT & Sensor Fusion" width="100%">
+<img src="assets/real_nuscenes_dense_night_showcase.png" alt="Real nuScenes Night 3D MOT and Sensor Fusion" width="100%">
 
 **Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
 
@@ -76,28 +76,26 @@ $$w_{\text{LiDAR}} = \frac{\sigma_{\text{cam}}^2}{\sigma_{\text{cam}}^2 + \sigma
 
 ### 2. Motion-Compensated Low-Light Enhancement & Surface Slip Guard
 * **3D $SE(3)$ Ego-Motion Frame Alignment (`motion_and_slip_guard.hpp`):** Reprojects prior low-light frames onto the current camera plane using per-pixel LiDAR depth ($Z$) and ego-velocity ($v_x \Delta t$) with bilinear interpolation to prevent temporal motion ghosting.
-* **LiDAR-Guided Joint Bilateral Denoising (`lidar_guided_enhancer.hpp`):** Uses projected LiDAR depth discontinuities ($w_{\text{depth}} = \exp(-\Delta d^2 / 2\sigma_d^2)$) as a noise-free structural guide to sharpen object boundaries while denoising uniform road/sky regions.
+* **LiDAR-Guided Joint Bilateral Denoising (`lidar_guided_enhancer.hpp`):** Uses projected LiDAR depth discontinuities ( $w_{\text{depth}} = \exp(-\Delta d^2 / 2\sigma_d^2)$ ) as a noise-free structural guide to sharpen object boundaries while denoising uniform road/sky regions.
 * **6-DOF 3D Kalman Filter & $O(N^3)$ Hungarian Association (`tracking/`):** Tracks $[p_x, p_y, p_z, v_x, v_y, v_z]^T$ using closed-form Gauss-Jordan $3 \times 3$ innovation covariance inversion ($\mathbf{S}^{-1}$).
 
-## Next-Gen Safety-Critical Hybrid AI Architecture (`v2.0`)
+## Hybrid Neural-Kinematic Perception & State Estimation (`v2.0`)
 
-To handle extreme low-light (`0.008 Lux`) and out-of-distribution (OOD) sensor degradation such as oncoming high-beam glare, **SpatioFuse-3D** integrates a three-layer physics-informed neural architecture deployed in **C++17 via ONNX Runtime**:
+To handle low-light (`0.008 Lux`) and out-of-distribution (OOD) sensor degradation such as oncoming glare, **LuxFusion-3D** integrates an optional C++17 ONNX Runtime inference core (`include/spatiofuse/ai/safety_engine.hpp`) with a zero-dependency CMake fallback:
 
-![Next-Gen Safety Showcase](assets/real_nuscenes_dense_night_showcase.png)
+### Core Modules
+1. **Evidential RGB-D Perception (`ai_models/weights/evidential_fusion.onnx`):** Fuses 4-channel `(R, G, B, SE(3)-Projected LiDAR Depth)` inputs to restore low-light visibility and estimate pixel-wise **Aleatoric** (sensor noise) and **Epistemic** (out-of-distribution blindness) uncertainty. When glare spikes epistemic uncertainty (`> 0.35`), fusion weights automatically shift to LiDAR.
+2. **Continuous-Time Neural ODE + RK4 Integrator (`ai_models/weights/neural_ode_dynamics.onnx`):** Predicts continuous 6-DoF state derivatives (`dx/dt = f_theta(x, z, sigma_epi)`) integrated via a 4th-order Runge-Kutta (`RK4`) solver to reduce asynchronous sensor timing drift.
+3. **3.0s Kinematic Trajectory Rollout:** Propagates tracked object states over a 3.0-second horizon (`30 steps @ 10 Hz`) to estimate Time-to-Collision (`TTC`).
 
-### System Pipeline
-1. **Evidential RGB-D Perception (`include/spatiofuse/ai/safety_engine.hpp`):** Fuses 4-channel `(R, G, B, SE(3)-Projected LiDAR Depth)` tensors to jointly restore low-light visibility and decompose pixel-wise **Aleatoric (sensor noise)** vs. **Epistemic (model blindness)** uncertainty. When high-beam glare triggers epistemic spikes (`> 0.35`), the system enters **Fail-Operational LiDAR Lock** mode.
-2. **Continuous-Time Neural ODE + C++17 RK4 Solver:** Models continuous state derivatives (`dx/dt = f_theta(x, z, sigma_epi)`) integrated via a custom 4th-order Runge-Kutta (`RK4`) solver to eliminate asynchronous sensor time-sync drift.
-3. **3.0s Physics-Informed World Model & TTC:** Rolls out forward kinematic trajectories over a 3.0-second horizon (`30 steps @ 10 Hz`) to compute Time-to-Collision (`TTC`) and safe driving corridors.
+### Measured Runtime & Tracking Benchmark (Apple Silicon M5, C++17 `-O3`)
 
-### Empirical Hardware Benchmark (Apple Silicon M5, C++17 `-O3`, Single-Process)
-
-| Pipeline Stage / Metric | Measured Performance | Notes |
+| Module / Metric | Measured Result | Evaluation Context |
 | :--- | :--- | :--- |
 | **Evidential RGB-D Inference** (`240x400`) | `11.40 ms / frame` | ONNX Runtime C++ API (`ORT_ENABLE_ALL`) |
-| **Neural ODE + RK4 State Step** | `0.016 ms / step` | Continuous-time 6-DoF state integration |
-| **3.0s World Model Rollout** (`30 steps`) | `< 0.01 ms` | Forward kinematic TTC & corridor check |
-| **End-to-End Engine Throughput** | **`11.41 ms` (`87.6 FPS`)** | ~2.9x faster than 30 Hz real-time budget |
-| **3D Tracking ATE (0.008 Lux + Glare)** | `0.547 m` → **`0.070 m`** | **87.2% error reduction** over camera-only baseline |
+| **Neural ODE + RK4 State Step** | `0.016 ms / step` | 6-DoF continuous-time state integration |
+| **3.0s Trajectory Rollout** (`30 steps`) | `< 0.01 ms` | Forward kinematic TTC calculation |
+| **Total AI Pipeline Latency** | **`11.42 ms` (`87.6 FPS`)** | Single-process deterministic `std::chrono` |
+| **3D Tracking ATE (0.008 Lux + Glare)** | `0.547 m` → **`0.070 m`** | **87.2% error reduction** vs. camera-only baseline |
 
-> *Note: Benchmarks are measured deterministically in C++17 using `std::chrono::steady_clock` on real nuScenes v1.0-mini night driving sequences (62-object dense intersection) & physics-degraded glare scenarios (`0.008 Lux`, Gaussian sensor noise, and `2.5 cm` LiDAR range noise).*
+> *Note: Latency figures are measured directly on Apple Silicon M5 (`C++17 -O3`). Tracking accuracy (ATE) is evaluated across real nuScenes `v1.0-mini` night sequences and physics-degraded glare tests (`0.008 Lux`, `2.5 cm` LiDAR range noise).*

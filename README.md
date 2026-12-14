@@ -1,7 +1,7 @@
 # LuxFusion-3D
 
 
-**Zero-dependency Pure C++17 & CUDA engine for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, multi-frame low-light image enhancement, and 3D Multi-Object Tracking (MOT).**
+**Pure C++17 & CUDA engine with zero third-party C++ libraries (requires only a C++17 compiler, CMake, and optional CUDA Toolkit) for photon-budget SNR-adaptive LiDAR–Camera sensor fusion, low-light restoration, and 3D Multi-Object Tracking (MOT).**
 
 <p align="center">
   <img src="assets/luxfusion_demo.gif" alt="LuxFusion-3D Night Driving Demo" width="100%">
@@ -12,7 +12,7 @@
 
 ## 🎯 Why LuxFusion-3D?
 Modern autonomous perception stacks often rely on heavy Python frameworks (PyTorch/TensorRT) that introduce high memory overhead and unpredictable latency. **LuxFusion-3D** solves extreme low-light perception (`0.008 lux`) directly at the bare-metal level:
-* **Zero External Runtime Dependencies:** Built strictly with C++17 and custom CUDA kernels—ideal for safety-critical and embedded edge platforms (e.g., NVIDIA Jetson).
+* **Zero Third-Party C++ Libraries:** Built strictly with standard C++17 (`<cmath>`, `<array>`, `<vector>`) and custom CUDA kernels (`<cuda_runtime.h>`). Ingests raw uncompressed `.ppm` frames and binary `.pcd.bin` point clouds directly without OpenCV, PCL, or Eigen.
 * **Physics-Informed Fusion:** Uses 32-beam LiDAR geometry and photon-budget SNR estimation to restore dark scenes without amplifying sensor grain.
 * **End-to-End 3D Tracking:** Integrates 3D motion-compensated frame alignment and Neural ODE (RK4) state estimation for continuous 3D Multi-Object Tracking.
 
